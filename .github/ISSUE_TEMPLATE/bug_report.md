@@ -1,21 +1,24 @@
 ---
-name: 问题反馈
-about: 用内置示例描述可复现的问题
-title: "[问题] "
+name: 问题反馈 / Bug report
+about: 用虚构示例复现问题 / Reproduce an issue with fictional samples
+title: "[Bug] "
 ---
 
 请勿提交实际 BOM、导出报告、内部地址或 API Key。截图只使用虚构数据。
 
-**版本和环境**
+Use fictional data only. Keep real BOMs, reports, internal addresses and API keys private.
 
-- 工具版本
-- 浏览器及版本
+**版本和环境 / Environment**
 
-**如何复现**
+- 工具版本 / App version
+- 浏览器及版本 / Browser and version
+- 界面语言 / Interface language
 
-1. 点击「加载三份示例」
-2. 描述后续操作
+**如何复现 / Steps to reproduce**
 
-**期望结果**
+1. 点击「加载三份示例」 / Select Load 3 samples
+2. 描述后续操作 / Describe the next steps
 
-**实际结果**
+**期望结果 / Expected**
+
+**实际结果 / Actual**

@@ -1,8 +1,16 @@
 # 更新日志
 
+简体中文 · [English](CHANGELOG.en.md)
+
 [返回首页](README.md) · [GitHub Releases](https://github.com/glimmeringsage/bom-inspector/releases)
 
 日期按功能版本完成时间记录。GitHub 从 **v0.0.0.9** 开始提供公开下载。
+
+## [v0.0.0.10](https://github.com/glimmeringsage/bom-inspector/releases/tag/v0.0.0.10) · 2026-12-22
+
+- 页首可切换简体中文和 English，界面、虚构示例、图解、助手提示和 Excel 报告同步切换。
+- 支持更多英文表头和英文物料名称，保留导入数据原文。
+- 页脚增加作者 GitHub 主页入口。
 
 ## [v0.0.0.9](https://github.com/glimmeringsage/bom-inspector/releases/tag/v0.0.0.9) · 2026-12-18
 

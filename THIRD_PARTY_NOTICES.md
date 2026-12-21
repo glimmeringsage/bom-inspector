@@ -1,8 +1,10 @@
-# 第三方组件
+# 第三方组件 / Third-party notices
 
 ## ExcelJS 4.4.0
 
 [ExcelJS](https://github.com/exceljs/exceljs) 随 HTML 一同分发，用于本地读取和写入 Excel 工作簿。以下许可适用于该组件。
+
+BOM Inspector bundles ExcelJS for local workbook import and export. The following license applies to ExcelJS.
 
 ```text
 The MIT License (MIT)
