@@ -1,0 +1,11 @@
+# Local workbooks, generated reports and private settings
+*.[xX][lL][sS]*
+*.[cC][sS][vV]
+*.tsv
+*.zip
+.env*
+*.key
+*.pem
+~$*
+Thumbs.db
+.DS_Store
