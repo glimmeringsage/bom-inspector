@@ -2,56 +2,50 @@
 
 # BOM Inspector
 
-简体中文 · [English](README.en.md)
+English · [简体中文](README.zh-CN.md)
 
-**炫酷版功能结构 BOM 智能对比工具**
+**Inspect an Excel bill of materials or compare several products, assembly by assembly.**
 
-一份 BOM 看清装配结构，多份 BOM 沿总成逐级找差异。
+[**Download the single HTML file**](https://github.com/glimmeringsage/bom-inspector/releases/latest/download/BOM-Inspector.html) · [User guide](docs/guide.md) · [Changelog](CHANGELOG.md) · [All releases](https://github.com/glimmeringsage/bom-inspector/releases)
 
-[**下载单文件 HTML**](https://github.com/glimmeringsage/bom-inspector/releases/latest/download/BOM-Inspector.html)　·　[使用指南](docs/guide.md)　·　[更新日志](CHANGELOG.md)　·　[全部版本](https://github.com/glimmeringsage/bom-inspector/releases)
-
-<sub>Windows · Edge / Chrome · Excel .xlsx · 本地分析 · 可选 AI 助手</sub>
+<sub>Windows · Edge / Chrome · Excel .xlsx · Offline comparison · Optional AI assistant</sub>
 
 </div>
 
-![三份虚构 BOM 的差异树。左侧按总成展开，右侧并排列出各机型对应的数量、规格与出现次数](docs/images/compare.png)
+![Expanded assembly tree with differences across three fictional products](docs/images/en-compare.png)
 
-## 从一根信号线开始
+## Follow a signal cable
 
-1. 下载 **BOM-Inspector.html**，用 Edge 或 Chrome 打开。无需安装、登录或配置密钥。页首的 **简体中文 / English** 可切换界面和报告语言。
-2. 点 **加载三份示例 → 开始分析**，在差异表搜索 **信号线**。
-3. 展开 **系统线缆**，可以看到同一料号 `0007-01` 在 MX-01 中用 2 件，在 MX-02 和 MX-03 中各用 4 件。点 **查看** 可追到各自的来源行。
+1. Download **BOM-Inspector.html** and open it in Edge or Chrome. Use the language menu at the top to switch between English and Simplified Chinese. No installation, login or API key is needed for local analysis.
+2. Click **Load 3 samples → Analyze** and search for **Signal cable**.
+3. Expand **System cables**. MX-01 uses two units of part `0007-01`. MX-02 and MX-03 use four each. Click **View** to check the original rows.
 
-三份示例均为虚构数据。想试单份分析，加载示例后移除两份即可。
+The samples are fictional. To explore a single BOM, remove two samples before clicking **Analyze**.
 
-## 选对视图
+## Questions you can answer locally
 
-| 想回答的问题 | 去哪里看 |
+| Question | Where to look |
 | --- | --- |
-| 哪些零件只有某一台整机使用？ | **BOM 差异对比** → 按「独有」筛选，展开所属总成 |
-| 换了上级的零件是否相同？ | 全表按料号匹配。仅父项、深度或行序变化时，原始路径仍在 **BOM 结构** 中 |
-| 一个零件装在哪几处？整机用多少？ | **AI 助手** → 选择「本地查询」→ 输入 `定位 CN.01` |
-| 不同配置涉及哪些功能？ | **功能与结构分析** 将物料、上级组件与可能承担的作用放在一起 |
-| 评审时怎么核对原表？ | **导出对比报告** 生成四张工作表，保留来源文件、行号和完整路径 |
+| Which parts belong to just one product? | Open **Differences**, filter by **Exclusive** and expand the parent assembly. |
+| Did a part simply move? | Matching uses part numbers across each BOM. A change in parent, depth or order alone does not flag a part. Open **BOM structure** to trace the paths. |
+| How many connectors does each product use? | In **AI assistant**, select **Local lookup** and enter `Find CN.01`. |
+| Which functions might a change affect? | **Functions** links the part and its parent to a likely role and the recorded changes. |
+| Can I verify the source? | **Export report** includes the file, row and full path on the source sheets. |
 
-### 同一个连接器，为什么有 5 行记录？
+### Five rows, three products
 
-在内置示例中，连接器 `CN.01` 同时出现在多个总成里。MX-01 和 MX-02 各有两条记录，分别用 2 件和 1 件。MX-03 只有一条记录，用 2 件。**5 行记录对应三台整机各 3、3、2 件。**
+In the samples, connector `CN.01` appears under two assemblies in MX-01 and MX-02. Each product uses two connectors in one assembly and one in the other. MX-03 has a single row with quantity two. **The totals are 3, 3 and 2.**
 
-![本地查找 CN.01，左侧高亮五行物料，右侧按整机汇总用量](docs/images/lookup.png)
+![Local lookup highlights five occurrences and totals them by product](docs/images/en-lookup.png)
 
-## 数据去向
+## Where your data goes
 
-- **本地模式**　导入、对比、搜索、用量统计和 Excel 导出均可离线完成。工作簿数据随页面刷新清空，浏览器可保留语言偏好和导出序号。
-- **在线问答**　由用户配置并授权。发送问题时，所选服务可能收到问题、范围摘要、部分物料记录、查询结果和近期对话节选。
-- **语音输入**　本机识别取决于浏览器和语言包。使用在线转写时，确认转写会上传录音。转写的文字经确认后才作为问题发送。
+- **Local mode** supports import, comparison, lookup and Excel export offline. Reloading clears the BOMs. The browser may retain the language preference and export counter.
+- **Online AI** is optional. When you authorize and send a question, your provider can receive the question, scope summary, selected records, query results and recent conversation excerpts.
+- **Voice input** depends on browser support and language packs. Confirming online transcription sends the recording to your chosen service. Review the text before sending.
 
-涉及内部资料时，请先确认数据使用权限。**反馈问题请使用内置示例或自行构造的虚构数据。** 请勿在公开 Issue 中提交实际工作簿、内部地址或密钥。
+Use approved services for internal data. **Use fictional data for issue reports.** Keep real workbooks, credentials and internal URLs out of public issues.
 
-## 更多资料
+## Project
 
-- [导入格式与层级识别、对比规则、AI 设置及常见问题](docs/guide.md)
-- [从 v0.0.0.1 到 v0.0.0.10 的版本记录](CHANGELOG.md)
-- [第三方组件与许可](THIRD_PARTY_NOTICES.md)
-
-应用和完整源码都在 [BOM-Inspector.html](BOM-Inspector.html) 中，内嵌 ExcelJS，无需构建。由 [@glimmeringsage](https://github.com/glimmeringsage) 维护。
+The complete application is in [BOM-Inspector.html](BOM-Inspector.html) with ExcelJS embedded. No build step is required. See the [third-party notices](THIRD_PARTY_NOTICES.md). Maintained by [@glimmeringsage](https://github.com/glimmeringsage).

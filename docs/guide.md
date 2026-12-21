@@ -1,72 +1,74 @@
-[返回首页](../README.md) · [下载最新版](https://github.com/glimmeringsage/bom-inspector/releases/latest/download/BOM-Inspector.html)
+[Home](../README.md) · [Download the latest version](https://github.com/glimmeringsage/bom-inspector/releases/latest/download/BOM-Inspector.html)
 
-# 使用指南
+# User guide
 
-简体中文 · [English](guide.en.md)
+English · [简体中文](guide.zh-CN.md)
 
-首次打开时，中文浏览器默认显示简体中文，其他语言默认显示 English。在页首切换语言后，界面、内置示例、图解、助手提示和新导出的报告会同步切换。浏览器允许本地存储时会记住选择。
+Select **English** or **简体中文** at the top. Chinese browser locales start in Simplified Chinese, and other locales start in English. The browser remembers your choice when local storage is available.
 
-切换语言保留已导入的 BOM、基准和原始字段，重置筛选、展开状态及临时对话。报告中的物料名称和规格保留原文。点击页面底部的 **GitHub 主页** 可访问作者资料。
+The interface, samples, illustrated help, assistant prompts and new reports follow your selection. Switching keeps the imported workbooks and baseline, resets filters and expanded branches, and clears the temporary chat. Original part names, numbers and specifications stay as supplied. The footer links to the author's GitHub profile.
 
-## 1. 导入并核对层级
+## 1. Import and verify a BOM
 
-将一份或多份 Windchill 导出的 `.xlsx` 拖入页面。点文件名查看首项、层级和行数。多份对比时，点 **设为基准** 确定首列。文件列顺序可以不同。
+Drop one or more Windchill `.xlsx` exports into the window. Select a filename to check the top item, row count and levels. For comparisons, **Set baseline** puts a product in the first column.
 
-![虚构示例 A、B、C 的文件列表和右侧层级预览](images/import.png)
+![Three sample workbooks and the assembly preview](images/en-import.png)
 
-最小示例采用独立的层级列，编号列也可以用前导空格表示层级。
+Columns can be in any order. This example uses a separate level column.
 
-| 编号 | 名称 | 层级 | 数量 | 单位 |
+| Part Number | Name | Level | Quantity | Unit |
 | --- | --- | ---: | ---: | --- |
-| MX-01 | 示例整机 A | 0 | | |
-| CB-100 | 系统线缆 | 1 | 1 | 件 |
-| 0007-01 | 信号线 | 2 | 2 | 件 |
-| CN.01 | 连接器 | 2 | 2 | 件 |
+| MX-01 | Sample product A | 0 | | |
+| CB-100 | System cables | 1 | 1 | ea |
+| 0007-01 | Signal cable | 2 | 2 | ea |
+| CN.01 | Connector | 2 | 2 | ea |
 
-- 输入应包含编号和名称。支持独立物料号列，建议将料号保留为文本以保护前导零。
-- 按每份文件独立识别层级。先看编号前缀，再看数字层级列、单元格缩进或行分组。层级缺失时按平级清单展示。
-- 如果浏览器提示无法读取，且所在单位允许复制，可在有权限的 Excel 环境中连同表头复制，再粘贴到弹窗。粘贴只读取文本，格式缩进可能丢失，分析前请核对预览。
-- 跳级时先回到提示的来源行，检查父项是否完整、缩进是否统一。
+- Include part numbers and names in the first 50 rows of the sheet as column headings. Store numbers as text to preserve leading zeros. If multiple sheets match, name the intended sheet `Default`.
+- Each file can have a different hierarchy. Leading indentation in part numbers takes precedence, followed by numeric levels, cell indentation and Excel row groups. Without these cues, the app shows a flat list.
+- If Excel can open a file the browser cannot read, copy the table including headers and paste into the dialog if permitted. Pasting reads text only. Check the preview for lost indentation.
+- A skipped level can mean a missing parent or inconsistent indentation. Check the source row in the error message.
 
-## 2. 读懂差异树
+## 2. Read the differences
 
-单根 BOM 的整机单独对齐。其他物料在整份清单中按料号逐项匹配，同号件出现多次时保留各条记录。仅上级或排列顺序改变不会产生物料差异。
+Single roots align as products. All other rows match by part number across each BOM. Repeated occurrences remain separate. A move to a different parent alone does not create a difference.
 
-- **独有** 标明只在哪一台整机中列出。
-- **部分共用** 标明出现该物料的机型组合。
-- **字段变化** 包括数量、单位、版本、规格、材料等实际值变化。
-- **出现次数不同** 表示同一料号的记录数不同。检查用量时还要看每条记录的数量和上级倍数。
-- **展开待确认** 表示某一侧的上级未列出下级，先检查源表展开范围。
-
-差异树保留通往变化项的上级。若想看共用件的完整路径，切换至 **BOM 结构**。用量按各级数量相乘，同一机型、同料号、同单位的命中行可汇总。缺失的用量不能按零解读。
-
-## 3. 查询物料或讨论设计
-
-在 **BOM 结构** 中搜索「定位销」，点击名称，助手会根据选中零件和材料推荐问题。灰色卡片只填写草稿。按 Enter 发送，Shift + Enter 换行。
-
-![选中虚构定位销 PIN-06 后，助手根据材料 316L 推荐选材与配合问题](images/prompts.png)
-
-| 使用方式 | 操作 |
+| Result | Meaning |
 | --- | --- |
-| 本地查询 | 保留「本地查询」，试试「定位 CN.01」或「筛选所有驱动器」。点「恢复视图」返回原来的界面 |
-| 在线分析 | 点齿轮，选择服务商，填入自己的 API Key。核对数据去向，确认授权，选择模型并保存 |
-| 自定义通道 | 选择接口协议并填写基础地址。适合企业网关、专属域名或其他服务商 |
-| 语音输入 | 点麦克风说话，点对号转写。核对料号再发送，点叉号取消录音 |
-| 临时追问 | 默认使用最近三轮节选。切换分析范围、连接或模型时会清空对话 |
+| Exclusive | Only the named product lists this number. |
+| Shared by some | The number appears in a subset of the products. |
+| Field changes | Values differ, such as quantity, unit, revision, specification or material. |
+| Occurrence count differs | The number of rows differs. Check the quantity and parent multipliers as well. |
+| Check expansion | One BOM may omit the children of an assembly. Check what the export included. |
 
-在线服务需允许浏览器从本地 HTML 访问，并支持所选协议。预置模型以账户权限为准。无法获取列表时可手动填写模型 ID。密钥和连接配置只保留在当前页面内存，建议使用受限密钥或公司批准的网关。外部服务的数据保留规则由服务商决定。
+The difference tree retains the parents leading to a change. Open **BOM structure** for all paths. Product quantities multiply the quantities along each path. Totals group matching rows by product, part number and unit. A missing quantity is unknown.
 
-功能分析依赖物料名称、规格和上级语境。设计选型、性能或互换性仍需结合图纸、手册及验证记录判断。
+## 3. Ask about a part
 
-## 4. 导出
+Search **BOM structure** for **Dowel pin** and click its name. Select a suggested question to fill the draft. Press **Enter** to send or **Shift + Enter** for a new line.
 
-**导出清单** 保存当前结构视图命中的物料行。**导出对比报告** 保留完整对比范围，不受页面筛选影响。
+![Questions about selecting a material and fitting a sample 316L dowel pin](images/en-prompts.png)
 
-| 工作表 | 用途 |
+| Task | Steps |
 | --- | --- |
-| BOM差异对比 | 逐级展开差异，横向查看各机型字段 |
-| 功能与结构分析 | 对照功能环节、直接变化和来源 |
-| 基准BOM原始数据 | 检查基准来源行、原始字段、父项和路径 |
-| 对照BOM原始数据 | 汇总其余机型，按来源文件区分 |
+| Find a part offline | Use **Local lookup** and enter `Find CN.01`. Click **Restore view** to return. |
+| Ask a model | Open the gear menu, choose a provider and enter your API key. Review the data sharing terms, authorize the connection, select a model and save. |
+| Connect a gateway | Choose **Custom** and enter the protocol and base URL. |
+| Dictate a question | Click the microphone, then the check mark to transcribe. Check part numbers before sending. Use × to cancel. |
+| Ask a follow-up | By default, recent context includes excerpts from up to three turns. Changing scope, connection, model or language clears the chat. |
 
-对比报告含原始数据。对外分享前请检查全部工作表，包括折叠行。
+The provider must support requests from a local HTML file. Enter a model ID manually if the list is unavailable. Keys and connection settings stay in page memory. Use a restricted key or an approved gateway. Provider retention policies apply to submitted data.
+
+Functional roles are inferred from names, specifications and assembly context. Check drawings, specifications and test results before deciding on substitutions.
+
+## 4. Export
+
+**Export list** saves matching structure rows. **Export report** covers the entire comparison even when filters are active.
+
+| Worksheet | Contents |
+| --- | --- |
+| BOM Differences | Grouped differences by product and assembly |
+| Functions | Likely roles, direct changes and source references |
+| Baseline Data | Baseline rows, fields, parents and paths |
+| Comparison Data | Other products grouped by source file |
+
+Review all sheets, including collapsed rows, before sharing a report.
